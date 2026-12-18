@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
 import {
+  AlertCircle,
+  Database,
   ExternalLink,
   FileText,
+  Loader2,
   Pencil,
   Plus,
   Search,
@@ -37,9 +40,13 @@ function getDomainLabel(url) {
 export default function ResearchArchive({
   items,
   isAdmin,
+  loading,
+  error,
   onAddItem,
   onUpdateItem,
   onDeleteItem,
+  onSeedSamples,
+  seeding,
 }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedTag, setSelectedTag] = useState('전체')
@@ -47,6 +54,8 @@ export default function ResearchArchive({
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [formData, setFormData] = useState(EMPTY_FORM)
+  const [submitting, setSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
   const [deleteConfirmId, setDeleteConfirmId] = useState(null)
 
   const visibleBaseItems = useMemo(
@@ -57,7 +66,7 @@ export default function ResearchArchive({
   const allTags = useMemo(() => {
     const tagSet = new Set()
     visibleBaseItems.forEach((item) => {
-      item.tags.forEach((tag) => tagSet.add(tag))
+      ;(item.tags || []).forEach((tag) => tagSet.add(tag))
     })
     return ['전체', ...Array.from(tagSet)]
   }, [visibleBaseItems])
@@ -65,17 +74,17 @@ export default function ResearchArchive({
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     return visibleBaseItems.filter((item) => {
-      const matchesTag =
-        selectedTag === '전체' || item.tags.includes(selectedTag)
+      const tags = item.tags || []
+      const matchesTag = selectedTag === '전체' || tags.includes(selectedTag)
       const matchesType =
         selectedType === '전체' || item.type === selectedType
       const matchesQuery =
         !query ||
-        item.title.toLowerCase().includes(query) ||
-        item.summary.toLowerCase().includes(query) ||
-        item.authors.toLowerCase().includes(query) ||
-        item.venue.toLowerCase().includes(query) ||
-        item.tags.some((t) => t.toLowerCase().includes(query))
+        (item.title || '').toLowerCase().includes(query) ||
+        (item.summary || '').toLowerCase().includes(query) ||
+        (item.authors || '').toLowerCase().includes(query) ||
+        (item.venue || '').toLowerCase().includes(query) ||
+        tags.some((t) => t.toLowerCase().includes(query))
       return matchesTag && matchesType && matchesQuery
     })
   }, [visibleBaseItems, searchQuery, selectedTag, selectedType])
@@ -83,27 +92,29 @@ export default function ResearchArchive({
   const openCreateForm = () => {
     setEditingId(null)
     setFormData(EMPTY_FORM)
+    setFormError('')
     setShowForm(true)
   }
 
   const openEditForm = (item) => {
     setEditingId(item.id)
     setFormData({
-      title: item.title,
-      authors: item.authors,
-      venue: item.venue,
-      year: item.year,
-      type: item.type,
-      summary: item.summary,
-      tagsText: item.tags.join(', '),
-      externalUrl: item.externalUrl,
+      title: item.title || '',
+      authors: item.authors || '',
+      venue: item.venue || '',
+      year: item.year || String(new Date().getFullYear()),
+      type: item.type || '학술 논문',
+      summary: item.summary || '',
+      tagsText: (item.tags || []).join(', '),
+      externalUrl: item.externalUrl || '',
       featured: Boolean(item.featured),
       published: Boolean(item.published),
     })
+    setFormError('')
     setShowForm(true)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!formData.title.trim() || !formData.summary.trim()) return
 
@@ -125,19 +136,69 @@ export default function ResearchArchive({
       published: formData.published,
     }
 
-    if (editingId) {
-      onUpdateItem(editingId, payload)
-    } else {
-      onAddItem(payload)
+    setSubmitting(true)
+    setFormError('')
+    try {
+      if (editingId) {
+        await onUpdateItem(editingId, payload)
+      } else {
+        await onAddItem(payload)
+      }
+      setShowForm(false)
+      setEditingId(null)
+      setFormData(EMPTY_FORM)
+    } catch (err) {
+      setFormError(
+        err?.message || 'Firestore 저장 중 오류가 발생했습니다. 보안 규칙을 확인해 주세요.'
+      )
+    } finally {
+      setSubmitting(false)
     }
-
-    setShowForm(false)
-    setEditingId(null)
-    setFormData(EMPTY_FORM)
   }
 
   return (
     <section className="space-y-6">
+      {error && (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 flex items-start gap-2.5">
+          <AlertCircle className="h-5 w-5 text-rose-700 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-semibold">연구 자료를 불러오는 중 문제가 발생했습니다</p>
+            <p className="text-xs text-rose-800 mt-1">{error}</p>
+          </div>
+        </div>
+      )}
+
+      {isAdmin && !loading && items.length === 0 && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <Database className="h-5 w-5 text-amber-800 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-bold text-amber-950">
+                Firestore 데이터베이스가 비어 있습니다
+              </p>
+              <p className="text-xs text-amber-900 mt-0.5">
+                버튼 한 번으로 수업용 예시 연구 자료 6건과 샘플 초고 3건을 Firestore에 채울 수 있습니다.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onSeedSamples}
+            disabled={seeding}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-900 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-amber-950 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+          >
+            {seeding ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                등록 중...
+              </>
+            ) : (
+              '샘플 데이터 Firestore에 채우기'
+            )}
+          </button>
+        </div>
+      )}
+
       <div className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <div className="relative flex-1">
@@ -231,6 +292,12 @@ export default function ResearchArchive({
               <X className="h-5 w-5" />
             </button>
           </div>
+
+          {formError && (
+            <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-800">
+              {formError}
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
@@ -346,7 +413,7 @@ export default function ResearchArchive({
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                외부 파일 / 논문 링크 (URL)
+                외부 자료 링크 (Google Drive, KCI, PDF URL 등)
               </label>
               <input
                 type="url"
@@ -357,7 +424,7 @@ export default function ResearchArchive({
                     externalUrl: e.target.value,
                   }))
                 }
-                placeholder="https://..."
+                placeholder="https://drive.google.com/..."
                 className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
               />
             </div>
@@ -405,9 +472,14 @@ export default function ResearchArchive({
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#1E3A5F] text-sm font-semibold text-white hover:bg-[#162d4a] cursor-pointer"
+                disabled={submitting}
+                className="px-4 py-2 rounded-xl bg-[#1E3A5F] text-sm font-semibold text-white hover:bg-[#162d4a] cursor-pointer disabled:opacity-50"
               >
-                {editingId ? '수정 저장' : '아카이브에 추가'}
+                {submitting
+                  ? '저장 중...'
+                  : editingId
+                  ? 'Firestore에 수정 저장'
+                  : 'Firestore에 추가'}
               </button>
             </div>
           </div>
@@ -434,14 +506,25 @@ export default function ResearchArchive({
         )}
       </div>
 
-      {filteredItems.length === 0 ? (
+      {loading ? (
+        <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center space-y-2">
+          <Loader2 className="h-8 w-8 text-[#1E3A5F] animate-spin mx-auto" />
+          <p className="text-sm text-slate-500">
+            Firestore에서 연구 자료를 불러오는 중입니다...
+          </p>
+        </div>
+      ) : filteredItems.length === 0 ? (
         <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center space-y-2">
           <FileText className="h-9 w-9 text-slate-300 mx-auto" />
           <p className="text-base font-semibold text-slate-700">
-            조건에 맞는 연구 자료가 없습니다.
+            {items.length === 0
+              ? '아직 공개된 연구 자료가 없습니다.'
+              : '조건에 맞는 연구 자료가 없습니다.'}
           </p>
           <p className="text-sm text-slate-500">
-            다른 검색어를 입력하거나 선택된 주제 태그를 해제해 보세요.
+            {items.length === 0
+              ? '교수님께서 Google 로그인 후 새 자료를 등록하거나 샘플 데이터를 채우면 여기에 표시됩니다.'
+              : '다른 검색어를 입력하거나 선택된 주제 태그를 해제해 보세요.'}
           </p>
         </div>
       ) : (
@@ -491,8 +574,8 @@ export default function ResearchArchive({
                         <div className="flex items-center gap-1 bg-rose-50 px-2 py-1 rounded-lg border border-rose-200">
                           <button
                             type="button"
-                            onClick={() => {
-                              onDeleteItem(item.id)
+                            onClick={async () => {
+                              await onDeleteItem(item.id)
                               setDeleteConfirmId(null)
                             }}
                             className="text-xs font-semibold text-rose-700 hover:underline cursor-pointer"
@@ -537,7 +620,7 @@ export default function ResearchArchive({
 
               <div className="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
+                  {(item.tags || []).map((tag) => (
                     <button
                       key={tag}
                       type="button"

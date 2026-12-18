@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == "nalgae11@gmail.com";
+    }
+
+    // 연구 자료: 공개된(published == true) 문서는 누구나 열람 가능, 작성/수정/삭제는 관리자만 가능
+    match /researchItems/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // 콘텐츠 초고 및 아이디어: 관리자 본인만 읽기/쓰기 가능 (방문자는 접근 불가)
+    match /drafts/{docId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

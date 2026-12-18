@@ -1,14 +1,29 @@
-import { BookOpen, Eye, PenSquare, ShieldCheck } from 'lucide-react'
+import {
+  AlertCircle,
+  BookOpen,
+  Eye,
+  LogIn,
+  LogOut,
+  PenSquare,
+  ShieldCheck,
+} from 'lucide-react'
+import { ADMIN_EMAIL } from '../firebase.js'
 
 export default function Header({
-  mode,
-  onModeChange,
+  user,
+  isAuthorizedAdmin,
+  previewVisitorMode,
+  onTogglePreviewVisitorMode,
+  onLogin,
+  onLogout,
+  authLoading,
+  authError,
   activeTab,
   onTabChange,
   researchCount,
   draftCount,
 }) {
-  const isAdmin = mode === 'admin'
+  const isEffectiveAdmin = isAuthorizedAdmin && !previewVisitorMode
 
   return (
     <header className="border-b border-stone-200 bg-white/95 backdrop-blur sticky top-0 z-20">
@@ -24,67 +39,117 @@ export default function Header({
                   교육학 연구 아카이브 & 콘텐츠 랩
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500">
-                  Hyounju Kang · 수업 및 연구 자료 큐레이션 공간
+                  Hyounju Kang · Firebase 실시간 연구 아카이브
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div
-              className="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200"
-              role="group"
-              aria-label="보기 모드 전환"
-            >
+          <div className="flex flex-wrap items-center gap-2">
+            {isAuthorizedAdmin && (
+              <div
+                className="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200"
+                role="group"
+                aria-label="보기 모드 전환"
+              >
+                <button
+                  type="button"
+                  onClick={() => onTogglePreviewVisitorMode(true)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                    previewVisitorMode
+                      ? 'bg-white text-slate-900 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Eye className="h-4 w-4 text-sky-700" />
+                  방문자 미리보기
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onTogglePreviewVisitorMode(false)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                    !previewVisitorMode
+                      ? 'bg-[#1E3A5F] text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  관리자 편집
+                </button>
+              </div>
+            )}
+
+            {user ? (
+              <div className="flex items-center gap-2">
+                <span className="hidden md:inline-block text-xs text-slate-600 bg-stone-100 px-2.5 py-1.5 rounded-lg">
+                  {user.email}
+                </span>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  disabled={authLoading}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-50 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <LogOut className="h-4 w-4" />
+                  로그아웃
+                </button>
+              </div>
+            ) : (
               <button
                 type="button"
-                onClick={() => onModeChange('visitor')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                  !isAdmin
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+                onClick={onLogin}
+                disabled={authLoading}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#162d4a] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
               >
-                <Eye className="h-4 w-4 text-sky-700" />
-                방문자 보기 모드
+                <LogIn className="h-4 w-4" />
+                {authLoading ? '로그인 중...' : 'Google로 관리자 로그인'}
               </button>
-              <button
-                type="button"
-                onClick={() => onModeChange('admin')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                  isAdmin
-                    ? 'bg-[#1E3A5F] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <ShieldCheck className="h-4 w-4" />
-                관리자 모드
-              </button>
-            </div>
+            )}
           </div>
         </div>
 
+        {authError && (
+          <div className="mb-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex items-start gap-2 border bg-rose-50 border-rose-200 text-rose-900">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-700" />
+            <span>{authError}</span>
+          </div>
+        )}
+
         <div
           className={`mb-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border ${
-            isAdmin
+            isEffectiveAdmin
               ? 'bg-amber-50 border-amber-200 text-amber-900'
+              : user && !isAuthorizedAdmin
+              ? 'bg-rose-50 border-rose-200 text-rose-900'
               : 'bg-sky-50 border-sky-200 text-sky-900'
           }`}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
-                isAdmin
+                isEffectiveAdmin
                   ? 'bg-amber-200/80 text-amber-950'
+                  : user && !isAuthorizedAdmin
+                  ? 'bg-rose-200/80 text-rose-950'
                   : 'bg-sky-200/80 text-sky-950'
               }`}
             >
-              {isAdmin ? '관리자 모드 ON' : '방문자 보기 모드 ON'}
+              {isEffectiveAdmin
+                ? '관리자 모드 ON'
+                : isAuthorizedAdmin && previewVisitorMode
+                ? '방문자 미리보기 ON'
+                : user
+                ? '일반 계정 (열람 전용)'
+                : '방문자 보기 모드'}
             </span>
             <span>
-              {isAdmin
-                ? '연구 자료 추가·수정·삭제 및 비공개 초고 편집이 가능합니다. (현재 브라우저에 임시 저장)'
-                : '수강생과 방문자에게 보이는 공개 화면입니다. 편집 기능과 비공개 초고는 숨겨져 있습니다.'}
+              {isEffectiveAdmin
+                ? `관리자(${user.email}) 인증 완료 · 연구 자료와 비공개 초고를 Firestore에 실시간 저장할 수 있습니다.`
+                : isAuthorizedAdmin && previewVisitorMode
+                ? '수강생과 방문자에게 보이는 공개 화면을 미리보고 있습니다.'
+                : user
+                ? `현재 ${user.email} 계정으로 로그인되어 있습니다. 편집은 지정된 관리자(${ADMIN_EMAIL})만 가능합니다.`
+                : '공개된 연구 자료를 자유롭게 검색하고 열람할 수 있습니다. (편집은 교수님 Google 로그인 필요)'}
             </span>
           </div>
         </div>
@@ -117,10 +182,12 @@ export default function Header({
           >
             <PenSquare className="h-4 w-4" />
             콘텐츠 초고 · 아이디어
-            <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-              {draftCount}
-            </span>
-            {!isAdmin && (
+            {isAuthorizedAdmin && (
+              <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                {draftCount}
+              </span>
+            )}
+            {!isEffectiveAdmin && (
               <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">
                 관리자 전용
               </span>

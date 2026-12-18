@@ -1,73 +1,263 @@
-import { useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { onAuthStateChanged } from 'firebase/auth'
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  query,
+  serverTimestamp,
+  updateDoc,
+  where,
+  writeBatch,
+} from 'firebase/firestore'
 import Header from './components/Header.jsx'
 import ResearchArchive from './components/ResearchArchive.jsx'
 import DraftStudio from './components/DraftStudio.jsx'
 import { INITIAL_DRAFTS, INITIAL_RESEARCH_ITEMS } from './data/sampleData.js'
-import { useLocalStorage } from './hooks/useLocalStorage.js'
+import {
+  ADMIN_EMAIL,
+  auth,
+  db,
+  isAdminUser,
+  loginWithGoogle,
+  logoutUser,
+} from './firebase.js'
+
+function sortResearchDocs(docs) {
+  return [...docs].sort((a, b) => {
+    const yearDiff = Number(b.year || 0) - Number(a.year || 0)
+    if (yearDiff !== 0) return yearDiff
+    const aTime = a.createdAt?.toMillis?.() ?? 0
+    const bTime = b.createdAt?.toMillis?.() ?? 0
+    return bTime - aTime
+  })
+}
+
+function sortDraftDocs(docs) {
+  return [...docs].sort((a, b) => {
+    return (b.updatedAt || '').localeCompare(a.updatedAt || '')
+  })
+}
 
 export default function App() {
-  const [mode, setMode] = useLocalStorage('edu_archive_mode_v1', 'visitor')
+  const [user, setUser] = useState(null)
+  const [authReady, setAuthReady] = useState(false)
+  const [authLoading, setAuthLoading] = useState(false)
+  const [authError, setAuthError] = useState('')
+
+  const [previewVisitorMode, setPreviewVisitorMode] = useState(false)
   const [activeTab, setActiveTab] = useState('archive')
 
-  const [researchItems, setResearchItems] = useLocalStorage(
-    'edu_archive_research_v1',
-    INITIAL_RESEARCH_ITEMS
-  )
-  const [drafts, setDrafts] = useLocalStorage(
-    'edu_archive_drafts_v1',
-    INITIAL_DRAFTS
-  )
+  const [researchItems, setResearchItems] = useState([])
+  const [researchLoading, setResearchLoading] = useState(true)
+  const [researchError, setResearchError] = useState('')
 
-  const isAdmin = mode === 'admin'
+  const [drafts, setDrafts] = useState([])
+  const [draftsLoading, setDraftsLoading] = useState(false)
+  const [draftsError, setDraftsError] = useState('')
 
-  const visibleResearchCount = isAdmin
+  const [seeding, setSeeding] = useState(false)
+
+  const isAuthorizedAdmin = isAdminUser(user)
+  const isEffectiveAdmin = isAuthorizedAdmin && !previewVisitorMode
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser)
+      setAuthReady(true)
+      if (!isAdminUser(nextUser)) {
+        setPreviewVisitorMode(false)
+      }
+    })
+    return unsubscribe
+  }, [])
+
+  useEffect(() => {
+    if (!authReady) return
+
+    setResearchLoading(true)
+    setResearchError('')
+
+    const researchRef = collection(db, 'researchItems')
+    const researchQuery = isAuthorizedAdmin
+      ? researchRef
+      : query(researchRef, where('published', '==', true))
+
+    const unsubscribe = onSnapshot(
+      researchQuery,
+      (snapshot) => {
+        const list = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+        }))
+        setResearchItems(sortResearchDocs(list))
+        setResearchLoading(false)
+      },
+      (err) => {
+        setResearchError(
+          err?.message ||
+            'Firestore 규칙을 확인해 주세요. (테스트 모드 만료 또는 권한 오류)'
+        )
+        setResearchLoading(false)
+      }
+    )
+
+    return unsubscribe
+  }, [authReady, isAuthorizedAdmin])
+
+  useEffect(() => {
+    if (!authReady) return
+    if (!isAuthorizedAdmin) {
+      setDrafts([])
+      setDraftsLoading(false)
+      setDraftsError('')
+      return
+    }
+
+    setDraftsLoading(true)
+    setDraftsError('')
+
+    const unsubscribe = onSnapshot(
+      collection(db, 'drafts'),
+      (snapshot) => {
+        const list = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+        }))
+        setDrafts(sortDraftDocs(list))
+        setDraftsLoading(false)
+      },
+      (err) => {
+        setDraftsError(
+          err?.message || '초고 목록을 불러오는 중 권한 오류가 발생했습니다.'
+        )
+        setDraftsLoading(false)
+      }
+    )
+
+    return unsubscribe
+  }, [authReady, isAuthorizedAdmin])
+
+  const handleLogin = async () => {
+    setAuthLoading(true)
+    setAuthError('')
+    try {
+      await loginWithGoogle()
+    } catch (err) {
+      if (err?.code === 'auth/unauthorized-domain') {
+        setAuthError(
+          '현재 도메인이 Firebase 승인된 도메인에 등록되지 않았습니다. Firebase 콘솔 > Authentication > Settings > Authorized domains에 배포 주소를 추가해 주세요.'
+        )
+      } else if (err?.code === 'auth/popup-closed-by-user') {
+        setAuthError('Google 로그인 창이 닫혔습니다. 다시 시도해 주세요.')
+      } else {
+        setAuthError(err?.message || 'Google 로그인 중 오류가 발생했습니다.')
+      }
+    } finally {
+      setAuthLoading(false)
+    }
+  }
+
+  const handleLogout = async () => {
+    setAuthLoading(true)
+    setAuthError('')
+    try {
+      await logoutUser()
+      setPreviewVisitorMode(false)
+    } catch (err) {
+      setAuthError(err?.message || '로그아웃 중 오류가 발생했습니다.')
+    } finally {
+      setAuthLoading(false)
+    }
+  }
+
+  const handleAddResearch = async (newItem) => {
+    await addDoc(collection(db, 'researchItems'), {
+      ...newItem,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    })
+  }
+
+  const handleUpdateResearch = async (id, updatedFields) => {
+    await updateDoc(doc(db, 'researchItems', id), {
+      ...updatedFields,
+      updatedAt: serverTimestamp(),
+    })
+  }
+
+  const handleDeleteResearch = async (id) => {
+    await deleteDoc(doc(db, 'researchItems', id))
+  }
+
+  const handleCreateDraft = async (newDraft) => {
+    const docRef = await addDoc(collection(db, 'drafts'), {
+      ...newDraft,
+      createdAt: serverTimestamp(),
+    })
+    return docRef.id
+  }
+
+  const handleUpdateDraft = async (id, updatedFields) => {
+    await updateDoc(doc(db, 'drafts', id), updatedFields)
+  }
+
+  const handleDeleteDraft = async (id) => {
+    await deleteDoc(doc(db, 'drafts', id))
+  }
+
+  const handleSeedSamples = async () => {
+    if (!isAuthorizedAdmin) return
+    setSeeding(true)
+    try {
+      const batch = writeBatch(db)
+      if (researchItems.length === 0) {
+        INITIAL_RESEARCH_ITEMS.forEach(({ id: _ignored, ...item }) => {
+          const ref = doc(collection(db, 'researchItems'))
+          batch.set(ref, {
+            ...item,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          })
+        })
+      }
+      if (drafts.length === 0) {
+        INITIAL_DRAFTS.forEach(({ id: _ignored, ...draft }) => {
+          const ref = doc(collection(db, 'drafts'))
+          batch.set(ref, {
+            ...draft,
+            createdAt: serverTimestamp(),
+          })
+        })
+      }
+      await batch.commit()
+    } catch (err) {
+      setResearchError(
+        err?.message ||
+          '샘플 데이터를 Firestore에 저장하는 중 오류가 발생했습니다. 관리자 로그인 및 Firestore 규칙을 확인해 주세요.'
+      )
+    } finally {
+      setSeeding(false)
+    }
+  }
+
+  const visibleResearchCount = isEffectiveAdmin
     ? researchItems.length
     : researchItems.filter((item) => item.published).length
-
-  const handleAddResearch = (newItem) => {
-    const id = `res-${Date.now()}`
-    setResearchItems((prev) => [{ id, ...newItem }, ...prev])
-  }
-
-  const handleUpdateResearch = (id, updatedFields) => {
-    setResearchItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, ...updatedFields } : item))
-    )
-  }
-
-  const handleDeleteResearch = (id) => {
-    setResearchItems((prev) => prev.filter((item) => item.id !== id))
-  }
-
-  const handleCreateDraft = (newDraft) => {
-    const id = `draft-${Date.now()}`
-    setDrafts((prev) => [{ id, ...newDraft }, ...prev])
-    return id
-  }
-
-  const handleUpdateDraft = (id, updatedFields) => {
-    setDrafts((prev) =>
-      prev.map((draft) =>
-        draft.id === id ? { ...draft, ...updatedFields } : draft
-      )
-    )
-  }
-
-  const handleDeleteDraft = (id) => {
-    setDrafts((prev) => prev.filter((draft) => draft.id !== id))
-  }
-
-  const handleResetSamples = () => {
-    setResearchItems(INITIAL_RESEARCH_ITEMS)
-    setDrafts(INITIAL_DRAFTS)
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-slate-800">
       <Header
-        mode={mode}
-        onModeChange={setMode}
+        user={user}
+        isAuthorizedAdmin={isAuthorizedAdmin}
+        previewVisitorMode={previewVisitorMode}
+        onTogglePreviewVisitorMode={setPreviewVisitorMode}
+        onLogin={handleLogin}
+        onLogout={handleLogout}
+        authLoading={authLoading}
+        authError={authError}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         researchCount={visibleResearchCount}
@@ -78,19 +268,30 @@ export default function App() {
         {activeTab === 'archive' ? (
           <ResearchArchive
             items={researchItems}
-            isAdmin={isAdmin}
+            isAdmin={isEffectiveAdmin}
+            loading={researchLoading}
+            error={researchError}
             onAddItem={handleAddResearch}
             onUpdateItem={handleUpdateResearch}
             onDeleteItem={handleDeleteResearch}
+            onSeedSamples={handleSeedSamples}
+            seeding={seeding}
           />
         ) : (
           <DraftStudio
             drafts={drafts}
-            isAdmin={isAdmin}
-            onSwitchToAdmin={() => setMode('admin')}
+            loading={draftsLoading}
+            error={draftsError}
+            user={user}
+            isAuthorizedAdmin={isAuthorizedAdmin}
+            previewVisitorMode={previewVisitorMode}
+            onLogin={handleLogin}
+            onExitPreviewMode={() => setPreviewVisitorMode(false)}
             onCreateDraft={handleCreateDraft}
             onUpdateDraft={handleUpdateDraft}
             onDeleteDraft={handleDeleteDraft}
+            onSeedSamples={handleSeedSamples}
+            seeding={seeding}
           />
         )}
       </main>
@@ -98,18 +299,9 @@ export default function App() {
       <footer className="border-t border-stone-200 bg-white/80 py-4 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>
-            교육학 연구 아카이브 · 1~2교시 샘플 데이터 및 브라우저 임시 저장(localStorage) 버전
+            교육학 연구 아카이브 · Firebase Auth & Firestore(Spark 무료 요금제) 연동
           </p>
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={handleResetSamples}
-              className="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              기본 샘플 데이터로 되돌리기
-            </button>
-          )}
+          <p>관리자 계정: {ADMIN_EMAIL}</p>
         </div>
       </footer>
     </div>
