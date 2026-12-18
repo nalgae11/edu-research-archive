@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import {
   addDoc,
@@ -15,6 +15,8 @@ import {
 import Header from './components/Header.jsx'
 import ResearchArchive from './components/ResearchArchive.jsx'
 import DraftStudio from './components/DraftStudio.jsx'
+import GeminiKeyModal from './components/GeminiKeyModal.jsx'
+import useGeminiKey from './hooks/useGeminiKey.js'
 import { INITIAL_DRAFTS, INITIAL_RESEARCH_ITEMS } from './data/sampleData.js'
 import {
   ADMIN_EMAIL,
@@ -59,6 +61,10 @@ export default function App() {
   const [draftsError, setDraftsError] = useState('')
 
   const [seeding, setSeeding] = useState(false)
+  const [geminiModalOpen, setGeminiModalOpen] = useState(false)
+  const geminiKey = useGeminiKey()
+  const openGeminiModal = useCallback(() => setGeminiModalOpen(true), [])
+  const closeGeminiModal = useCallback(() => setGeminiModalOpen(false), [])
 
   const isAuthorizedAdmin = isAdminUser(user)
   const isEffectiveAdmin = isAuthorizedAdmin && !previewVisitorMode
@@ -262,7 +268,16 @@ export default function App() {
         onTabChange={setActiveTab}
         researchCount={visibleResearchCount}
         draftCount={drafts.length}
+        hasGeminiKey={Boolean(geminiKey)}
+        onOpenGeminiSettings={openGeminiModal}
       />
+
+      {isEffectiveAdmin && (
+        <GeminiKeyModal
+          open={geminiModalOpen}
+          onClose={closeGeminiModal}
+        />
+      )}
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {activeTab === 'archive' ? (
@@ -280,6 +295,9 @@ export default function App() {
         ) : (
           <DraftStudio
             drafts={drafts}
+            researchItems={researchItems}
+            geminiKey={geminiKey}
+            onOpenGeminiSettings={openGeminiModal}
             loading={draftsLoading}
             error={draftsError}
             user={user}
@@ -299,7 +317,7 @@ export default function App() {
       <footer className="border-t border-sky-100 bg-white/90 py-4 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>
-            교육학 연구 아카이브 · Firebase Auth & Firestore(Spark 무료 요금제) 연동
+            교육학 연구 아카이브 · Firebase Auth & Firestore(Spark 무료 요금제) · Gemini AI 초고 생성
           </p>
           <p>관리자 계정: {ADMIN_EMAIL}</p>
         </div>

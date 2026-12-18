@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { ADMIN_EMAIL } from '../firebase.js'
+import AiDraftGenerator from './AiDraftGenerator.jsx'
 
 const CATEGORIES = ['아이디어 메모', '칼럼 초고', '수업안 구상', '학회 발표']
 const STATUSES = ['구상 중', '작성 중', '검토 완료']
@@ -27,6 +28,9 @@ function formatNow() {
 
 export default function DraftStudio({
   drafts,
+  researchItems = [],
+  geminiKey,
+  onOpenGeminiSettings,
   loading,
   error,
   user,
@@ -190,8 +194,26 @@ export default function DraftStudio({
     setConfirmDeleteId(null)
   }
 
+  const handleAiSaved = (newId) => {
+    if (dirty && localForm) {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+      persistDraft(localForm)
+    }
+    setCategoryFilter('전체')
+    setSelectedId(newId)
+    setConfirmDeleteId(null)
+  }
+
   return (
     <section className="space-y-4">
+      <AiDraftGenerator
+        researchItems={researchItems}
+        geminiKey={geminiKey}
+        onOpenGeminiSettings={onOpenGeminiSettings}
+        onCreateDraft={onCreateDraft}
+        onSaved={handleAiSaved}
+      />
+
       {error && (
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 flex items-start gap-2.5">
           <AlertCircle className="h-5 w-5 text-rose-700 shrink-0 mt-0.5" />

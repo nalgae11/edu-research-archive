@@ -2,6 +2,7 @@ import {
   AlertCircle,
   BookOpen,
   Eye,
+  KeyRound,
   LogIn,
   LogOut,
   PenSquare,
@@ -22,6 +23,8 @@ export default function Header({
   onTabChange,
   researchCount,
   draftCount,
+  hasGeminiKey,
+  onOpenGeminiSettings,
 }) {
   const isEffectiveAdmin = isAuthorizedAdmin && !previewVisitorMode
 
@@ -77,6 +80,24 @@ export default function Header({
                   관리자 편집
                 </button>
               </div>
+            )}
+
+            {isEffectiveAdmin && (
+              <button
+                type="button"
+                onClick={onOpenGeminiSettings}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-[#0F2A4A] hover:bg-sky-50 transition-colors cursor-pointer"
+                title={hasGeminiKey ? 'Gemini API 키 저장됨' : 'Gemini API 키 미저장'}
+              >
+                <KeyRound className="h-4 w-4" />
+                Gemini API 키 설정
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    hasGeminiKey ? 'bg-emerald-500' : 'bg-amber-400'
+                  }`}
+                  aria-label={hasGeminiKey ? '저장됨' : '미저장'}
+                />
+              </button>
             )}
 
             {user ? (
