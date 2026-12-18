@@ -15,6 +15,7 @@ import {
 import Header from './components/Header.jsx'
 import ResearchArchive from './components/ResearchArchive.jsx'
 import DraftStudio from './components/DraftStudio.jsx'
+import Board from './components/Board.jsx'
 import GeminiKeyModal from './components/GeminiKeyModal.jsx'
 import useGeminiKey from './hooks/useGeminiKey.js'
 import { INITIAL_DRAFTS, INITIAL_RESEARCH_ITEMS } from './data/sampleData.js'
@@ -59,6 +60,10 @@ export default function App() {
   const [drafts, setDrafts] = useState([])
   const [draftsLoading, setDraftsLoading] = useState(false)
   const [draftsError, setDraftsError] = useState('')
+
+  const [posts, setPosts] = useState([])
+  const [postsLoading, setPostsLoading] = useState(true)
+  const [postsError, setPostsError] = useState('')
 
   const [seeding, setSeeding] = useState(false)
   const [geminiModalOpen, setGeminiModalOpen] = useState(false)
@@ -146,6 +151,36 @@ export default function App() {
     return unsubscribe
   }, [authReady, isAuthorizedAdmin])
 
+  useEffect(() => {
+    if (!authReady) return
+
+    setPostsLoading(true)
+    setPostsError('')
+
+    const postsRef = collection(db, 'posts')
+    const postsQuery = isAuthorizedAdmin
+      ? postsRef
+      : query(postsRef, where('published', '==', true))
+
+    const unsubscribe = onSnapshot(
+      postsQuery,
+      (snapshot) => {
+        setPosts(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })))
+        setPostsLoading(false)
+      },
+      (err) => {
+        setPostsError(
+          err?.code === 'permission-denied'
+            ? '게시판 읽기 권한이 없습니다. Firebase 콘솔의 Firestore 규칙에 게시판(posts) 규칙을 추가해 주세요.'
+            : err?.message || '게시글을 불러오는 중 오류가 발생했습니다.'
+        )
+        setPostsLoading(false)
+      }
+    )
+
+    return unsubscribe
+  }, [authReady, isAuthorizedAdmin])
+
   const handleLogin = async () => {
     setAuthLoading(true)
     setAuthError('')
@@ -214,6 +249,26 @@ export default function App() {
     await deleteDoc(doc(db, 'drafts', id))
   }
 
+  const handleCreatePost = async (newPost) => {
+    const docRef = await addDoc(collection(db, 'posts'), {
+      ...newPost,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    })
+    return docRef.id
+  }
+
+  const handleUpdatePost = async (id, updatedFields) => {
+    await updateDoc(doc(db, 'posts', id), {
+      ...updatedFields,
+      updatedAt: serverTimestamp(),
+    })
+  }
+
+  const handleDeletePost = async (id) => {
+    await deleteDoc(doc(db, 'posts', id))
+  }
+
   const handleSeedSamples = async () => {
     if (!isAuthorizedAdmin) return
     setSeeding(true)
@@ -268,6 +323,9 @@ export default function App() {
         onTabChange={setActiveTab}
         researchCount={visibleResearchCount}
         draftCount={drafts.length}
+        postCount={
+          isEffectiveAdmin ? posts.length : posts.filter((p) => p.published).length
+        }
         hasGeminiKey={Boolean(geminiKey)}
         onOpenGeminiSettings={openGeminiModal}
       />
@@ -291,6 +349,16 @@ export default function App() {
             onDeleteItem={handleDeleteResearch}
             onSeedSamples={handleSeedSamples}
             seeding={seeding}
+          />
+        ) : activeTab === 'board' ? (
+          <Board
+            posts={posts}
+            isAdmin={isEffectiveAdmin}
+            loading={postsLoading}
+            error={postsError}
+            onCreatePost={handleCreatePost}
+            onUpdatePost={handleUpdatePost}
+            onDeletePost={handleDeletePost}
           />
         ) : (
           <DraftStudio

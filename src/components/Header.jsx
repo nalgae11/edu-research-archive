@@ -5,6 +5,7 @@ import {
   KeyRound,
   LogIn,
   LogOut,
+  Megaphone,
   PenSquare,
   ShieldCheck,
 } from 'lucide-react'
@@ -23,6 +24,7 @@ export default function Header({
   onTabChange,
   researchCount,
   draftCount,
+  postCount,
   hasGeminiKey,
   onOpenGeminiSettings,
 }) {
@@ -175,7 +177,7 @@ export default function Header({
           </div>
         </div>
 
-        <nav className="flex gap-2 -mb-px" aria-label="주요 메뉴">
+        <nav className="flex gap-2 -mb-px overflow-x-auto whitespace-nowrap" aria-label="주요 메뉴">
           <button
             type="button"
             onClick={() => onTabChange('archive')}
@@ -189,6 +191,22 @@ export default function Header({
             연구 자료 목록
             <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-[#0F2A4A]">
               {researchCount}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onTabChange('board')}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+              activeTab === 'board'
+                ? 'border-[#0F2A4A] text-[#0F2A4A]'
+                : 'border-transparent text-slate-500 hover:text-[#0F2A4A]'
+            }`}
+          >
+            <Megaphone className="h-4 w-4" />
+            게시판
+            <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-[#0F2A4A]">
+              {postCount}
             </span>
           </button>
 
