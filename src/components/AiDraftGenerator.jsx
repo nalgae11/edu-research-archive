@@ -193,42 +193,42 @@ export default function AiDraftGenerator({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-sky-100 shadow-xs">
+    <div className="bg-[#12294A] rounded-2xl border border-white/10 shadow-xs">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
         className="w-full flex items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer text-left"
       >
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F2A4A] to-[#1D4E89] text-white">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-white">
             <Sparkles className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-base font-bold text-[#0F2A4A]">AI 초고 · 아이디어 생성</h2>
-            <p className="text-xs text-sky-700">
+            <h2 className="text-base font-bold text-white">AI 초고 · 아이디어 생성</h2>
+            <p className="text-xs text-sky-300">
               연구 자료나 주제를 고르면 Gemini({GEMINI_MODEL})가 초안을 만들어 드려요
             </p>
           </div>
         </div>
         {expanded ? (
-          <ChevronUp className="h-5 w-5 text-slate-500" />
+          <ChevronUp className="h-5 w-5 text-slate-400" />
         ) : (
-          <ChevronDown className="h-5 w-5 text-slate-500" />
+          <ChevronDown className="h-5 w-5 text-slate-400" />
         )}
       </button>
 
       {expanded && (
-        <div className="px-4 sm:px-5 pb-5 space-y-4 border-t border-sky-100 pt-4">
+        <div className="px-4 sm:px-5 pb-5 space-y-4 border-t border-white/10 pt-4">
           {!geminiKey && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-xl border border-amber-300/30 bg-amber-400/10 px-3.5 py-3 text-sm text-amber-100 flex flex-wrap items-center justify-between gap-2">
               <span className="flex items-center gap-2">
-                <KeyRound className="h-4 w-4 text-amber-600" />
+                <KeyRound className="h-4 w-4 text-amber-300" />
                 먼저 Gemini API 키를 저장해야 AI 생성을 사용할 수 있어요.
               </span>
               <button
                 type="button"
                 onClick={onOpenGeminiSettings}
-                className="rounded-lg bg-[#0F2A4A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#163A66] cursor-pointer"
+                className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500 cursor-pointer"
               >
                 키 설정 열기
               </button>
@@ -237,8 +237,8 @@ export default function AiDraftGenerator({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#0F2A4A]">1. 무엇을 바탕으로 만들까요?</p>
-              <div className="inline-flex rounded-xl bg-sky-50 p-1 border border-sky-200">
+              <p className="text-xs font-semibold text-white">1. 무엇을 바탕으로 만들까요?</p>
+              <div className="inline-flex rounded-xl bg-white/5 p-1 border border-white/15">
                 {[
                   { v: 'research', l: '내 연구 자료' },
                   { v: 'topic', l: '직접 주제 입력' },
@@ -248,7 +248,7 @@ export default function AiDraftGenerator({
                     type="button"
                     onClick={() => setSource(v)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
-                      source === v ? 'bg-[#0F2A4A] text-white' : 'text-slate-600 hover:text-[#0F2A4A]'
+                      source === v ? 'bg-sky-600 text-white' : 'text-slate-300 hover:text-white'
                     }`}
                   >
                     {l}
@@ -260,7 +260,7 @@ export default function AiDraftGenerator({
                   <select
                     value={selectedResearch?.id || ''}
                     onChange={(e) => setResearchId(e.target.value)}
-                    className="w-full rounded-xl border border-sky-200 px-3 py-2 text-sm text-slate-800 focus:border-[#0F2A4A] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none"
                   >
                     {researchItems.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -270,7 +270,7 @@ export default function AiDraftGenerator({
                     ))}
                   </select>
                 ) : (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     등록된 연구 자료가 없습니다. "직접 주제 입력"을 사용해 주세요.
                   </p>
                 )
@@ -280,20 +280,20 @@ export default function AiDraftGenerator({
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="예: 생성형 AI 시대의 과정 중심 평가"
-                  className="w-full rounded-xl border border-sky-200 px-3 py-2 text-sm text-slate-800 focus:border-[#0F2A4A] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none"
                 />
               )}
               {source === 'research' && selectedResearch?.summary && (
-                <p className="text-[11px] text-slate-500 line-clamp-3">{selectedResearch.summary}</p>
+                <p className="text-[11px] text-slate-400 line-clamp-3">{selectedResearch.summary}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#0F2A4A]">2. 어떤 결과물이 필요하세요?</p>
+              <p className="text-xs font-semibold text-white">2. 어떤 결과물이 필요하세요?</p>
               <select
                 value={outputValue}
                 onChange={(e) => setOutputValue(e.target.value)}
-                className="w-full rounded-xl border border-sky-200 px-3 py-2 text-sm text-slate-800 focus:border-[#0F2A4A] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none"
               >
                 {OUTPUT_TYPES.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -306,7 +306,7 @@ export default function AiDraftGenerator({
                 value={extra}
                 onChange={(e) => setExtra(e.target.value)}
                 placeholder="(선택) 추가 요청: 예) 중학교 교사 대상으로, 친근한 말투로"
-                className="w-full rounded-xl border border-sky-200 px-3 py-2 text-sm text-slate-800 focus:border-[#0F2A4A] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none"
               />
             </div>
           </div>
@@ -315,7 +315,7 @@ export default function AiDraftGenerator({
             type="button"
             onClick={handleGenerate}
             disabled={!canGenerate}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F2A4A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#163A66] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {generating ? (
               <>
@@ -331,9 +331,9 @@ export default function AiDraftGenerator({
           </button>
 
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 space-y-2">
+            <div className="rounded-xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-100 space-y-2">
               <p className="font-bold flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-rose-700" />
+                <AlertTriangle className="h-4 w-4 text-rose-300" />
                 {error.title}
               </p>
               <p>
@@ -353,7 +353,7 @@ export default function AiDraftGenerator({
                   <button
                     type="button"
                     onClick={onOpenGeminiSettings}
-                    className="text-xs font-semibold text-[#0F2A4A] underline cursor-pointer"
+                    className="text-xs font-semibold text-white underline cursor-pointer"
                   >
                     키 설정 열기
                   </button>
@@ -362,14 +362,14 @@ export default function AiDraftGenerator({
                   <button
                     type="button"
                     onClick={() => setShowDetail((v) => !v)}
-                    className="text-xs text-rose-700 underline cursor-pointer"
+                    className="text-xs text-rose-300 underline cursor-pointer"
                   >
                     {showDetail ? '기술 정보 숨기기' : '기술 정보 보기'}
                   </button>
                 )}
               </div>
               {showDetail && error.detail && (
-                <pre className="text-[11px] whitespace-pre-wrap break-all bg-white/70 rounded-lg p-2 border border-rose-100">
+                <pre className="text-[11px] whitespace-pre-wrap break-all bg-black/20 rounded-lg p-2 border border-rose-400/20">
                   {error.detail}
                 </pre>
               )}
@@ -379,13 +379,13 @@ export default function AiDraftGenerator({
           {result && (
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#0F2A4A]">
+                <p className="text-xs font-semibold text-white">
                   3. 생성 결과 (저장 전에 자유롭게 고칠 수 있어요)
                 </p>
-                <span className="text-xs text-sky-700">{result.length}자</span>
+                <span className="text-xs text-sky-300">{result.length}자</span>
               </div>
               {truncated && (
-                <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                <p className="text-[11px] text-amber-100 bg-amber-400/10 border border-amber-300/30 rounded-lg px-2.5 py-1.5">
                   글이 길어서 끝부분이 잘렸을 수 있어요. 필요하면 추가 요청에 "더 짧게"라고 적고 다시 생성해 보세요.
                 </p>
               )}
@@ -393,14 +393,14 @@ export default function AiDraftGenerator({
                 rows={14}
                 value={result}
                 onChange={(e) => setResult(e.target.value)}
-                className="w-full rounded-xl border border-sky-200 p-3.5 text-sm text-slate-800 leading-relaxed focus:border-[#0F2A4A] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 p-3.5 text-sm text-slate-100 leading-relaxed focus:border-sky-400 focus:outline-none"
               />
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={handleSave}
                   disabled={saving || !result.trim()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 cursor-pointer disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -409,7 +409,7 @@ export default function AiDraftGenerator({
                   )}
                   Firestore 초고로 저장
                 </button>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-slate-400">
                   분류: {outputType.category} · 태그에 "AI 생성"이 붙어요
                 </span>
               </div>
@@ -417,12 +417,12 @@ export default function AiDraftGenerator({
                 <p
                   className={`rounded-xl px-3.5 py-2 text-xs flex items-center gap-1.5 ${
                     saveMessage.type === 'success'
-                      ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-                      : 'bg-rose-50 text-rose-800 border border-rose-200'
+                      ? 'bg-emerald-400/10 text-emerald-100 border border-emerald-300/30'
+                      : 'bg-rose-500/10 text-rose-200 border border-rose-400/30'
                   }`}
                 >
                   {saveMessage.type === 'success' && (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
                   )}
                   {saveMessage.text}
                 </p>

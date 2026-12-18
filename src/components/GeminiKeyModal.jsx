@@ -71,29 +71,29 @@ export default function GeminiKeyModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A4A]/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       role="dialog"
       aria-modal="true"
       aria-labelledby="gemini-key-title"
     >
-      <div className="w-full max-w-lg rounded-2xl bg-white shadow-xl border border-sky-100 p-5 sm:p-6 space-y-4">
+      <div className="w-full max-w-lg rounded-2xl bg-[#12294A] shadow-xl border border-white/10 p-5 sm:p-6 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 border border-sky-200 text-[#0F2A4A]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/15 text-white">
               <KeyRound className="h-5 w-5" />
             </span>
             <div>
-              <h2 id="gemini-key-title" className="text-base font-bold text-[#0F2A4A]">
+              <h2 id="gemini-key-title" className="text-base font-bold text-white">
                 Gemini API 키 설정
               </h2>
-              <p className="text-xs text-sky-700">사용 모델: {GEMINI_MODEL}</p>
+              <p className="text-xs text-sky-300">사용 모델: {GEMINI_MODEL}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-sky-50 cursor-pointer"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 cursor-pointer"
             aria-label="닫기"
           >
             <X className="h-5 w-5" />
@@ -103,20 +103,20 @@ export default function GeminiKeyModal({ open, onClose }) {
         <div
           className={`rounded-xl border px-3.5 py-3 text-sm flex items-center gap-2 ${
             storedKey
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-              : 'bg-amber-50 border-amber-200 text-amber-900'
+              ? 'bg-emerald-400/10 border-emerald-300/30 text-emerald-100'
+              : 'bg-amber-400/10 border-amber-300/30 text-amber-100'
           }`}
         >
           {storedKey ? (
             <>
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
               <span>
                 <strong>저장됨</strong> · <code className="text-xs">{maskKey(storedKey)}</code>
               </span>
             </>
           ) : (
             <>
-              <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600" />
+              <ShieldAlert className="h-4 w-4 shrink-0 text-amber-300" />
               <span>
                 <strong>저장된 키 없음</strong> · AI 생성 기능을 쓰려면 키를 저장하세요.
               </span>
@@ -125,7 +125,7 @@ export default function GeminiKeyModal({ open, onClose }) {
         </div>
 
         <div>
-          <label htmlFor="gemini-key-input" className="block text-xs font-semibold text-[#0F2A4A] mb-1">
+          <label htmlFor="gemini-key-input" className="block text-xs font-semibold text-white mb-1">
             {storedKey ? '새 키로 바꾸기' : 'API 키 붙여 넣기'}
           </label>
           <div className="flex gap-2">
@@ -138,12 +138,12 @@ export default function GeminiKeyModal({ open, onClose }) {
               placeholder="AIza로 시작하는 키를 붙여 넣으세요"
               autoComplete="off"
               spellCheck={false}
-              className="flex-1 rounded-xl border border-sky-200 px-3 py-2 text-sm font-mono focus:border-[#0F2A4A] focus:outline-none"
+              className="flex-1 rounded-xl border border-white/15 px-3 py-2 text-sm font-mono focus:border-sky-400 focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowKey((v) => !v)}
-              className="rounded-xl border border-sky-200 px-2.5 text-slate-600 hover:bg-sky-50 cursor-pointer"
+              className="rounded-xl border border-white/15 px-2.5 text-slate-300 hover:bg-white/10 cursor-pointer"
               aria-label={showKey ? '키 숨기기' : '키 보기'}
             >
               {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -155,8 +155,8 @@ export default function GeminiKeyModal({ open, onClose }) {
           <p
             className={`rounded-xl px-3.5 py-2 text-xs ${
               message.type === 'success'
-                ? 'bg-sky-50 text-[#0F2A4A] border border-sky-200'
-                : 'bg-rose-50 text-rose-800 border border-rose-200'
+                ? 'bg-white/5 text-white border border-white/15'
+                : 'bg-rose-500/10 text-rose-200 border border-rose-400/30'
             }`}
           >
             {message.text}
@@ -166,19 +166,19 @@ export default function GeminiKeyModal({ open, onClose }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           {storedKey ? (
             confirmDelete ? (
-              <div className="flex items-center gap-2 bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200">
-                <span className="text-xs text-rose-800 font-medium">정말 삭제할까요?</span>
+              <div className="flex items-center gap-2 bg-rose-500/10 px-3 py-1.5 rounded-xl border border-rose-400/30">
+                <span className="text-xs text-rose-200 font-medium">정말 삭제할까요?</span>
                 <button
                   type="button"
                   onClick={handleDelete}
-                  className="text-xs font-bold text-rose-700 hover:underline cursor-pointer"
+                  className="text-xs font-bold text-rose-300 hover:underline cursor-pointer"
                 >
                   삭제
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="text-xs text-slate-600 hover:underline cursor-pointer"
+                  className="text-xs text-slate-300 hover:underline cursor-pointer"
                 >
                   취소
                 </button>
@@ -187,7 +187,7 @@ export default function GeminiKeyModal({ open, onClose }) {
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-700 hover:bg-rose-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/10 cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 저장된 키 삭제
@@ -199,14 +199,14 @@ export default function GeminiKeyModal({ open, onClose }) {
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#163A66] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500 cursor-pointer"
           >
             <Save className="h-4 w-4" />
             저장
           </button>
         </div>
 
-        <ul className="text-[11px] text-slate-500 leading-relaxed list-disc pl-4 space-y-0.5">
+        <ul className="text-[11px] text-slate-400 leading-relaxed list-disc pl-4 space-y-0.5">
           <li>키는 지금 사용하는 <strong>이 브라우저 안에만</strong> 저장되며, 서버·GitHub·Firestore로 보내지지 않습니다.</li>
           <li>다른 컴퓨터나 다른 브라우저에서는 키를 한 번 더 저장해야 합니다.</li>
           <li>공용 PC에서는 사용 후 반드시 "저장된 키 삭제"를 눌러 주세요.</li>

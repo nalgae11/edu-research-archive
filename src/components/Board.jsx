@@ -126,14 +126,14 @@ export default function Board({
 
   return (
     <section className="space-y-4">
-      <div className="bg-white rounded-2xl border border-sky-100 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#12294A] rounded-2xl border border-white/10 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 border border-sky-200 text-[#0F2A4A]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/15 text-white">
             <Megaphone className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-base font-bold text-[#0F2A4A]">게시판</h2>
-            <p className="text-xs text-sky-700">
+            <h2 className="text-base font-bold text-white">게시판</h2>
+            <p className="text-xs text-sky-300">
               연구실 공지, 소식, 행사 안내를 확인하세요
             </p>
           </div>
@@ -142,7 +142,7 @@ export default function Board({
           <button
             type="button"
             onClick={openNewForm}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#163A66] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-sky-500 cursor-pointer"
           >
             <Plus className="h-4 w-4" />새 글 쓰기
           </button>
@@ -150,11 +150,11 @@ export default function Board({
       </div>
 
       {error && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 flex items-start gap-2.5">
-          <AlertCircle className="h-5 w-5 text-rose-700 shrink-0 mt-0.5" />
+        <div className="rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-100 flex items-start gap-2.5">
+          <AlertCircle className="h-5 w-5 text-rose-300 shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold">게시글을 불러오지 못했습니다</p>
-            <p className="text-xs text-rose-800 mt-1">{error}</p>
+            <p className="text-xs text-rose-200 mt-1">{error}</p>
           </div>
         </div>
       )}
@@ -162,16 +162,16 @@ export default function Board({
       {isAdmin && formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl border border-[#0F2A4A]/30 p-4 sm:p-5 shadow-xs space-y-3"
+          className="bg-[#12294A] rounded-2xl border border-sky-400/40 p-4 sm:p-5 shadow-xs space-y-3"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#0F2A4A]">
+            <h3 className="text-sm font-bold text-white">
               {editingId ? '게시글 수정' : '새 게시글 작성'}
             </h3>
             <button
               type="button"
               onClick={closeForm}
-              className="rounded-lg p-1 text-slate-500 hover:bg-sky-50 cursor-pointer"
+              className="rounded-lg p-1 text-slate-400 hover:bg-white/10 cursor-pointer"
               aria-label="작성 취소"
             >
               <X className="h-4 w-4" />
@@ -182,7 +182,7 @@ export default function Board({
             <select
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-              className="rounded-xl border border-sky-200 px-3 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
+              className="rounded-xl border border-white/15 px-3 py-2 text-sm focus:border-sky-400 focus:outline-none"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -195,7 +195,7 @@ export default function Board({
               value={form.title}
               onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
               placeholder="제목을 입력하세요"
-              className="sm:col-span-3 rounded-xl border border-sky-200 px-3 py-2 text-sm font-semibold focus:border-[#0F2A4A] focus:outline-none"
+              className="sm:col-span-3 rounded-xl border border-white/15 px-3 py-2 text-sm font-semibold focus:border-sky-400 focus:outline-none"
             />
           </div>
 
@@ -204,10 +204,10 @@ export default function Board({
             value={form.content}
             onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
             placeholder="내용을 입력하세요"
-            className="w-full rounded-xl border border-sky-200 p-3 text-sm leading-relaxed focus:border-[#0F2A4A] focus:outline-none"
+            className="w-full rounded-xl border border-white/15 p-3 text-sm leading-relaxed focus:border-sky-400 focus:outline-none"
           />
 
-          <div className="flex flex-wrap items-center gap-4 text-sm text-slate-700">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-slate-200">
             <label className="inline-flex items-center gap-1.5 cursor-pointer">
               <input
                 type="checkbox"
@@ -227,7 +227,7 @@ export default function Board({
           </div>
 
           {formError && (
-            <p className="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-800">
+            <p className="rounded-xl bg-rose-500/10 border border-rose-400/30 px-3 py-2 text-xs text-rose-200">
               {formError}
             </p>
           )}
@@ -236,14 +236,14 @@ export default function Board({
             <button
               type="button"
               onClick={closeForm}
-              className="rounded-xl px-3.5 py-2 text-sm text-slate-600 hover:bg-sky-50 cursor-pointer"
+              className="rounded-xl px-3.5 py-2 text-sm text-slate-300 hover:bg-white/10 cursor-pointer"
             >
               취소
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#163A66] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500 cursor-pointer disabled:opacity-50"
             >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               {editingId ? '수정 저장' : '게시하기'}
@@ -260,8 +260,8 @@ export default function Board({
             onClick={() => setCategoryFilter(cat)}
             className={`px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer ${
               categoryFilter === cat
-                ? 'bg-[#0F2A4A] text-white'
-                : 'bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200/70'
+                ? 'bg-sky-600 text-white'
+                : 'bg-white/5 text-sky-100 hover:bg-white/15 border border-white/15'
             }`}
           >
             {cat}
@@ -269,14 +269,14 @@ export default function Board({
         ))}
       </div>
 
-      <div className="bg-white rounded-2xl border border-sky-100 shadow-xs divide-y divide-sky-100">
+      <div className="bg-[#12294A] rounded-2xl border border-white/10 shadow-xs divide-y divide-white/10">
         {loading ? (
-          <div className="py-10 text-center text-sm text-slate-500">
-            <Loader2 className="h-6 w-6 animate-spin text-[#0F2A4A] mx-auto mb-2" />
+          <div className="py-10 text-center text-sm text-slate-400">
+            <Loader2 className="h-6 w-6 animate-spin text-white mx-auto mb-2" />
             불러오는 중...
           </div>
         ) : visiblePosts.length === 0 ? (
-          error ? null : <p className="py-10 text-center text-sm text-slate-500">
+          error ? null : <p className="py-10 text-center text-sm text-slate-400">
             {isAdmin
               ? '아직 게시글이 없습니다. 위의 "새 글 쓰기"로 첫 글을 올려 보세요.'
               : '아직 등록된 게시글이 없습니다.'}
@@ -285,27 +285,27 @@ export default function Board({
           visiblePosts.map((post) => {
             const isOpen = openId === post.id
             return (
-              <article key={post.id} className={post.pinned ? 'bg-sky-50/50' : ''}>
+              <article key={post.id} className={post.pinned ? 'bg-sky-400/10' : ''}>
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? null : post.id)}
                   className="w-full text-left px-4 sm:px-5 py-3.5 flex items-center gap-3 cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <span className="shrink-0 inline-flex items-center rounded-md bg-sky-50 border border-sky-200/70 px-2 py-0.5 text-[11px] font-semibold text-[#0F2A4A]">
+                  <span className="shrink-0 inline-flex items-center rounded-md bg-white/5 border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-white">
                     {post.category}
                   </span>
-                  {post.pinned && <Pin className="h-3.5 w-3.5 shrink-0 text-[#1D4E89]" />}
-                  <span className="flex-1 text-sm font-semibold text-[#0F2A4A] truncate">
+                  {post.pinned && <Pin className="h-3.5 w-3.5 shrink-0 text-sky-300" />}
+                  <span className="flex-1 text-sm font-semibold text-white truncate">
                     {post.title}
                   </span>
                   {isAdmin && !post.published && (
-                    <span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-slate-500">
+                    <span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-slate-400">
                       <EyeOff className="h-3 w-3" />
                       비공개
                     </span>
                   )}
-                  <span className="shrink-0 text-xs text-slate-500">
+                  <span className="shrink-0 text-xs text-slate-400">
                     {formatDate(post.createdAt)}
                   </span>
                   {isOpen ? (
@@ -317,7 +317,7 @@ export default function Board({
 
                 {isOpen && (
                   <div className="px-4 sm:px-5 pb-4 space-y-3">
-                    <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                    <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
                       {post.content}
                     </p>
                     {isAdmin && (
@@ -325,14 +325,14 @@ export default function Board({
                         <button
                           type="button"
                           onClick={() => openEditForm(post)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-[#0F2A4A] hover:bg-sky-50 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-white hover:bg-white/10 cursor-pointer"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           수정
                         </button>
                         {confirmDeleteId === post.id ? (
-                          <span className="flex items-center gap-2 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200 text-xs">
-                            <span className="text-rose-800">정말 삭제할까요?</span>
+                          <span className="flex items-center gap-2 bg-rose-500/10 px-2.5 py-1 rounded-lg border border-rose-400/30 text-xs">
+                            <span className="text-rose-200">정말 삭제할까요?</span>
                             <button
                               type="button"
                               onClick={async () => {
@@ -340,14 +340,14 @@ export default function Board({
                                 setConfirmDeleteId(null)
                                 setOpenId(null)
                               }}
-                              className="font-bold text-rose-700 hover:underline cursor-pointer"
+                              className="font-bold text-rose-300 hover:underline cursor-pointer"
                             >
                               삭제
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="text-slate-600 hover:underline cursor-pointer"
+                              className="text-slate-300 hover:underline cursor-pointer"
                             >
                               취소
                             </button>
@@ -356,7 +356,7 @@ export default function Board({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(post.id)}
-                            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-300 hover:bg-rose-500/10 cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             삭제

@@ -1,8 +1,40 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0B1F3A;
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    background-color: #0B1F3A;
+    color: #f1f5f9;
+  }
+
+  /* 남색 테마: 입력칸과 선택 목록을 카드보다 살짝 어둡게 */
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    background-color: #0E2342;
+    color: #f8fafc;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #7f93b0;
+  }
+
+  select option {
+    background-color: #0E2342;
+    color: #f8fafc;
+  }
+
+  input[type="checkbox"] {
+    accent-color: #0284c7;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.35);
   }
 }
-
