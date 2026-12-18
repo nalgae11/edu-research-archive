@@ -248,7 +248,7 @@ export default function App() {
     : researchItems.filter((item) => item.published).length
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-slate-800">
+    <div className="min-h-screen flex flex-col bg-[#F4F8FD] text-slate-800">
       <Header
         user={user}
         isAuthorizedAdmin={isAuthorizedAdmin}
@@ -296,7 +296,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-stone-200 bg-white/80 py-4 px-4 sm:px-6">
+      <footer className="border-t border-sky-100 bg-white/90 py-4 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>
             교육학 연구 아카이브 · Firebase Auth & Firestore(Spark 무료 요금제) 연동

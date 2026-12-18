@@ -26,19 +26,19 @@ export default function Header({
   const isEffectiveAdmin = isAuthorizedAdmin && !previewVisitorMode
 
   return (
-    <header className="border-b border-stone-200 bg-white/95 backdrop-blur sticky top-0 z-20">
+    <header className="border-b border-sky-100 bg-white/95 backdrop-blur sticky top-0 z-20 shadow-[0_1px_12px_rgba(15,42,74,0.04)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E3A5F] text-white shadow-sm">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F2A4A] to-[#1D4E89] text-white shadow-sm">
                 <BookOpen className="h-5 w-5" />
               </span>
               <div>
-                <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                <h1 className="text-lg sm:text-xl font-bold text-[#0F2A4A] tracking-tight">
                   교육학 연구 아카이브 & 콘텐츠 랩
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-500">
+                <p className="text-xs sm:text-sm text-sky-700">
                   Hyounju Kang · Firebase 실시간 연구 아카이브
                 </p>
               </div>
@@ -48,7 +48,7 @@ export default function Header({
           <div className="flex flex-wrap items-center gap-2">
             {isAuthorizedAdmin && (
               <div
-                className="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200"
+                className="inline-flex rounded-xl bg-sky-50 p-1 border border-sky-200"
                 role="group"
                 aria-label="보기 모드 전환"
               >
@@ -57,11 +57,11 @@ export default function Header({
                   onClick={() => onTogglePreviewVisitorMode(true)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                     previewVisitorMode
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-[#0F2A4A] shadow-sm'
+                      : 'text-slate-600 hover:text-[#0F2A4A]'
                   }`}
                 >
-                  <Eye className="h-4 w-4 text-sky-700" />
+                  <Eye className="h-4 w-4 text-sky-600" />
                   방문자 미리보기
                 </button>
                 <button
@@ -69,8 +69,8 @@ export default function Header({
                   onClick={() => onTogglePreviewVisitorMode(false)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                     !previewVisitorMode
-                      ? 'bg-[#1E3A5F] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#0F2A4A] text-white shadow-sm'
+                      : 'text-slate-600 hover:text-[#0F2A4A]'
                   }`}
                 >
                   <ShieldCheck className="h-4 w-4" />
@@ -81,14 +81,14 @@ export default function Header({
 
             {user ? (
               <div className="flex items-center gap-2">
-                <span className="hidden md:inline-block text-xs text-slate-600 bg-stone-100 px-2.5 py-1.5 rounded-lg">
+                <span className="hidden md:inline-block text-xs font-medium text-[#0F2A4A] bg-sky-50 border border-sky-200 px-2.5 py-1.5 rounded-lg">
                   {user.email}
                 </span>
                 <button
                   type="button"
                   onClick={onLogout}
                   disabled={authLoading}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:bg-stone-50 transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-[#0F2A4A] hover:bg-sky-50 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <LogOut className="h-4 w-4" />
                   로그아웃
@@ -99,7 +99,7 @@ export default function Header({
                 type="button"
                 onClick={onLogin}
                 disabled={authLoading}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#162d4a] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#163A66] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
               >
                 <LogIn className="h-4 w-4" />
                 {authLoading ? '로그인 중...' : 'Google로 관리자 로그인'}
@@ -118,7 +118,7 @@ export default function Header({
         <div
           className={`mb-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border ${
             isEffectiveAdmin
-              ? 'bg-amber-50 border-amber-200 text-amber-900'
+              ? 'bg-[#0F2A4A]/[0.06] border-[#0F2A4A]/20 text-[#0F2A4A]'
               : user && !isAuthorizedAdmin
               ? 'bg-rose-50 border-rose-200 text-rose-900'
               : 'bg-sky-50 border-sky-200 text-sky-900'
@@ -126,12 +126,12 @@ export default function Header({
         >
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                 isEffectiveAdmin
-                  ? 'bg-amber-200/80 text-amber-950'
+                  ? 'bg-[#0F2A4A] text-white'
                   : user && !isAuthorizedAdmin
                   ? 'bg-rose-200/80 text-rose-950'
-                  : 'bg-sky-200/80 text-sky-950'
+                  : 'bg-sky-200/90 text-sky-950'
               }`}
             >
               {isEffectiveAdmin
@@ -160,13 +160,13 @@ export default function Header({
             onClick={() => onTabChange('archive')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'archive'
-                ? 'border-[#1E3A5F] text-[#1E3A5F]'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0F2A4A] text-[#0F2A4A]'
+                : 'border-transparent text-slate-500 hover:text-[#0F2A4A]'
             }`}
           >
             <BookOpen className="h-4 w-4" />
             연구 자료 목록
-            <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+            <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-[#0F2A4A]">
               {researchCount}
             </span>
           </button>
@@ -176,19 +176,19 @@ export default function Header({
             onClick={() => onTabChange('drafts')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'drafts'
-                ? 'border-[#1E3A5F] text-[#1E3A5F]'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0F2A4A] text-[#0F2A4A]'
+                : 'border-transparent text-slate-500 hover:text-[#0F2A4A]'
             }`}
           >
             <PenSquare className="h-4 w-4" />
             콘텐츠 초고 · 아이디어
             {isAuthorizedAdmin && (
-              <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+              <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-[#0F2A4A]">
                 {draftCount}
               </span>
             )}
             {!isEffectiveAdmin && (
-              <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-normal">
+              <span className="text-[11px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 font-normal border border-sky-200">
                 관리자 전용
               </span>
             )}

@@ -137,11 +137,11 @@ export default function DraftStudio({
 
   if (!isAdmin) {
     return (
-      <section className="bg-white rounded-2xl border border-stone-200 p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs space-y-4">
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 mx-auto">
+      <section className="bg-white rounded-2xl border border-sky-100 p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs space-y-4">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-[#0F2A4A] mx-auto border border-sky-200">
           <Lock className="h-6 w-6" />
         </div>
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 className="text-lg sm:text-xl font-bold text-[#0F2A4A]">
           콘텐츠 초고 · 아이디어 공간은 관리자 전용입니다
         </h2>
         <p className="text-sm text-slate-600 leading-relaxed">
@@ -156,7 +156,7 @@ export default function DraftStudio({
             <button
               type="button"
               onClick={onExitPreviewMode}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#162d4a] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0F2A4A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#163A66] transition-colors cursor-pointer"
             >
               <ShieldCheck className="h-4 w-4" />
               관리자 편집 모드로 돌아가기
@@ -165,7 +165,7 @@ export default function DraftStudio({
             <button
               type="button"
               onClick={onLogin}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#162d4a] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0F2A4A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#163A66] transition-colors cursor-pointer"
             >
               <LogIn className="h-4 w-4" />
               Google로 관리자 로그인하기
@@ -203,20 +203,20 @@ export default function DraftStudio({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-xs space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-sky-100 p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-[#0F2A4A]">
                 내 초고 · 아이디어 목록
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-sky-700">
                 Firestore 클라우드에 안전하게 저장됩니다
               </p>
             </div>
             <button
               type="button"
               onClick={handleNewDraft}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#162d4a] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#163A66] transition-colors cursor-pointer"
             >
               <Plus className="h-4 w-4" />새 초고 작성
             </button>
@@ -230,8 +230,8 @@ export default function DraftStudio({
                 onClick={() => setCategoryFilter(cat)}
                 className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   categoryFilter === cat
-                    ? 'bg-[#1E3A5F] text-white'
-                    : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
+                    ? 'bg-[#0F2A4A] text-white'
+                    : 'bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200/70'
                 }`}
               >
                 {cat}
@@ -242,11 +242,11 @@ export default function DraftStudio({
           <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
             {loading ? (
               <div className="py-10 text-center text-sm text-slate-500">
-                <Loader2 className="h-6 w-6 animate-spin text-[#1E3A5F] mx-auto mb-2" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#0F2A4A] mx-auto mb-2" />
                 불러오는 중...
               </div>
             ) : filteredDrafts.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-stone-200 p-6 text-center text-sm text-slate-500 space-y-3">
+              <div className="rounded-xl border border-dashed border-sky-200 p-6 text-center text-sm text-slate-500 space-y-3">
                 <p>
                   이 분류에 작성된 초고가 없습니다.
                   <br />위 <strong>새 초고 작성</strong>을 눌러 시작해 보세요.
@@ -256,7 +256,7 @@ export default function DraftStudio({
                     type="button"
                     onClick={onSeedSamples}
                     disabled={seeding}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-950 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#163A66] cursor-pointer disabled:opacity-50"
                   >
                     {seeding ? '채우는 중...' : '샘플 초고 채우기'}
                   </button>
@@ -279,20 +279,20 @@ export default function DraftStudio({
                     }}
                     className={`w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer space-y-2 ${
                       isSelected
-                        ? 'border-[#1E3A5F] bg-sky-50/40 shadow-xs'
-                        : 'border-stone-200 hover:border-stone-300 bg-white'
+                        ? 'border-[#0F2A4A] bg-sky-50/70 shadow-xs'
+                        : 'border-sky-100 hover:border-sky-200 bg-white'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                      <span className="inline-flex items-center rounded-md bg-sky-50 border border-sky-200/70 px-2 py-0.5 text-[11px] font-semibold text-[#0F2A4A]">
                         {draft.category}
                       </span>
                       <span
                         className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${
                           draft.status === '검토 완료'
-                            ? 'bg-emerald-50 text-emerald-700'
+                            ? 'bg-[#0F2A4A] text-white'
                             : draft.status === '작성 중'
-                            ? 'bg-amber-50 text-amber-800'
+                            ? 'bg-sky-100 text-sky-900'
                             : 'bg-slate-100 text-slate-600'
                         }`}
                       >
@@ -300,11 +300,11 @@ export default function DraftStudio({
                       </span>
                     </div>
 
-                    <p className="text-sm font-bold text-slate-900 line-clamp-2">
+                    <p className="text-sm font-bold text-[#0F2A4A] line-clamp-2">
                       {draft.title || '제목 없는 초고'}
                     </p>
 
-                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <div className="flex items-center gap-1.5 text-[11px] text-sky-700/80">
                       <Clock className="h-3 w-3" />
                       <span>최근 수정: {draft.updatedAt}</span>
                     </div>
@@ -315,37 +315,37 @@ export default function DraftStudio({
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-xs">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-sky-100 p-5 sm:p-6 shadow-xs">
           {!localForm ? (
             <div className="py-16 text-center space-y-3">
-              <PenSquare className="h-10 w-10 text-slate-300 mx-auto" />
-              <p className="text-base font-semibold text-slate-700">
+              <PenSquare className="h-10 w-10 text-sky-300 mx-auto" />
+              <p className="text-base font-semibold text-[#0F2A4A]">
                 선택된 초고가 없습니다.
               </p>
               <button
                 type="button"
                 onClick={handleNewDraft}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#162d4a] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#163A66] cursor-pointer"
               >
                 <Plus className="h-4 w-4" />첫 아이디어 작성하기
               </button>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-100">
                 <div className="flex items-center gap-2">
                   {saving ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F2A4A] bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       Firestore 저장 중...
                     </span>
                   ) : dirty ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-stone-100 px-2.5 py-1 rounded-full">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-800 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200">
                       자동 저장 대기 중...
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-900 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-sky-600" />
                       Firestore 저장됨 · {localForm.updatedAt}
                     </span>
                   )}
@@ -359,7 +359,7 @@ export default function DraftStudio({
                       persistDraft(localForm)
                     }}
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1E3A5F] text-xs font-semibold text-white hover:bg-[#162d4a] cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F2A4A] text-xs font-semibold text-white hover:bg-[#163A66] cursor-pointer disabled:opacity-50"
                   >
                     <Save className="h-3.5 w-3.5" />
                     지금 저장
@@ -415,7 +415,7 @@ export default function DraftStudio({
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                   제목
                 </label>
                 <input
@@ -423,13 +423,13 @@ export default function DraftStudio({
                   value={localForm.title}
                   onChange={(e) => updateLocalField('title', e.target.value)}
                   placeholder="칼럼 제목이나 수업 아이디어 제목을 입력하세요"
-                  className="w-full rounded-xl border border-stone-200 px-3.5 py-2.5 text-base font-bold text-slate-900 focus:border-[#1E3A5F] focus:outline-none"
+                  className="w-full rounded-xl border border-sky-200 px-3.5 py-2.5 text-base font-bold text-[#0F2A4A] focus:border-[#0F2A4A] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                     분류
                   </label>
                   <select
@@ -437,7 +437,7 @@ export default function DraftStudio({
                     onChange={(e) =>
                       updateLocalField('category', e.target.value)
                     }
-                    className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none"
+                    className="w-full rounded-xl border border-sky-200 px-3 py-2 text-sm text-slate-800 focus:border-[#0F2A4A] focus:outline-none"
                   >
                     {CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -448,13 +448,13 @@ export default function DraftStudio({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                     진행 상태
                   </label>
                   <select
                     value={localForm.status}
                     onChange={(e) => updateLocalField('status', e.target.value)}
-                    className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none"
+                    className="w-full rounded-xl border border-sky-200 px-3 py-2 text-sm text-slate-800 focus:border-[#0F2A4A] focus:outline-none"
                   >
                     {STATUSES.map((status) => (
                       <option key={status} value={status}>
@@ -465,7 +465,7 @@ export default function DraftStudio({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                     태그 (쉼표 구분)
                   </label>
                   <input
@@ -475,17 +475,17 @@ export default function DraftStudio({
                       updateLocalField('tagsText', e.target.value)
                     }
                     placeholder="AI 교육, 수업 설계"
-                    className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none"
+                    className="w-full rounded-xl border border-sky-200 px-3 py-2 text-sm text-slate-800 focus:border-[#0F2A4A] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-slate-600">
+                  <label className="text-xs font-semibold text-[#0F2A4A]">
                     초고 본문 / 연구 메모
                   </label>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-sky-700">
                     {localForm.content.length}자
                   </span>
                 </div>
@@ -494,7 +494,7 @@ export default function DraftStudio({
                   value={localForm.content}
                   onChange={(e) => updateLocalField('content', e.target.value)}
                   placeholder="수업 아이디어, 논문 서론 구상, 세미나 토론 질문 등을 자유롭게 적어보세요. 작성 후 잠시 멈추면 Firestore에 자동 저장됩니다."
-                  className="w-full rounded-xl border border-stone-200 p-3.5 text-sm text-slate-800 leading-relaxed focus:border-[#1E3A5F] focus:outline-none"
+                  className="w-full rounded-xl border border-sky-200 p-3.5 text-sm text-slate-800 leading-relaxed focus:border-[#0F2A4A] focus:outline-none"
                 />
               </div>
             </div>

@@ -169,14 +169,14 @@ export default function ResearchArchive({
       )}
 
       {isAdmin && !loading && items.length === 0 && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-2xl border border-sky-200 bg-sky-50/90 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3">
-            <Database className="h-5 w-5 text-amber-800 shrink-0 mt-0.5" />
+            <Database className="h-5 w-5 text-[#0F2A4A] shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-bold text-amber-950">
+              <p className="text-sm font-bold text-[#0F2A4A]">
                 Firestore 데이터베이스가 비어 있습니다
               </p>
-              <p className="text-xs text-amber-900 mt-0.5">
+              <p className="text-xs text-sky-900 mt-0.5">
                 버튼 한 번으로 수업용 예시 연구 자료 6건과 샘플 초고 3건을 Firestore에 채울 수 있습니다.
               </p>
             </div>
@@ -185,7 +185,7 @@ export default function ResearchArchive({
             type="button"
             onClick={onSeedSamples}
             disabled={seeding}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-900 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-amber-950 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F2A4A] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#163A66] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {seeding ? (
               <>
@@ -199,22 +199,22 @@ export default function ResearchArchive({
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="bg-white rounded-2xl border border-sky-100 p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <div className="relative flex-1">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="h-4 w-4 text-sky-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="논문 제목, 요약, 키워드, 학술지 이름으로 검색하세요..."
-              className="w-full rounded-xl border border-stone-200 bg-stone-50/60 pl-10 pr-9 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-[#1E3A5F] focus:outline-none"
+              className="w-full rounded-xl border border-sky-200 bg-sky-50/40 pl-10 pr-9 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-[#0F2A4A] focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F2A4A] cursor-pointer"
                 aria-label="검색어 지우기"
               >
                 <X className="h-4 w-4" />
@@ -227,7 +227,7 @@ export default function ResearchArchive({
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
               aria-label="자료 유형 필터"
-              className="rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-[#1E3A5F] focus:outline-none"
+              className="rounded-xl border border-sky-200 bg-white px-3 py-2.5 text-sm text-[#0F2A4A] focus:border-[#0F2A4A] focus:outline-none"
             >
               <option value="전체">모든 자료 유형</option>
               {RESOURCE_TYPES.map((type) => (
@@ -241,7 +241,7 @@ export default function ResearchArchive({
               <button
                 type="button"
                 onClick={openCreateForm}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#162d4a] transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#163A66] transition-colors shadow-xs cursor-pointer whitespace-nowrap"
               >
                 <Plus className="h-4 w-4" />새 자료 등록
               </button>
@@ -250,7 +250,7 @@ export default function ResearchArchive({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 mr-1">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-800 mr-1">
             <Tag className="h-3.5 w-3.5" />
             주제 태그:
           </span>
@@ -263,8 +263,8 @@ export default function ResearchArchive({
                 onClick={() => setSelectedTag(tag)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#1E3A5F] text-white'
-                    : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
+                    ? 'bg-[#0F2A4A] text-white shadow-xs'
+                    : 'bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200/70'
                 }`}
               >
                 {tag === '전체' ? '전체' : `#${tag}`}
@@ -277,16 +277,16 @@ export default function ResearchArchive({
       {isAdmin && showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl border-2 border-[#1E3A5F]/20 p-5 sm:p-6 shadow-sm space-y-4"
+          className="bg-white rounded-2xl border-2 border-[#0F2A4A]/25 p-5 sm:p-6 shadow-sm space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-            <h2 className="text-base font-bold text-slate-900">
+          <div className="flex items-center justify-between border-b border-sky-100 pb-3">
+            <h2 className="text-base font-bold text-[#0F2A4A]">
               {editingId ? '연구 자료 수정하기' : '새 연구 자료 등록하기'}
             </h2>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="text-slate-400 hover:text-slate-600 cursor-pointer"
+              className="text-slate-400 hover:text-[#0F2A4A] cursor-pointer"
               aria-label="닫기"
             >
               <X className="h-5 w-5" />
@@ -301,7 +301,7 @@ export default function ResearchArchive({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 자료 제목 *
               </label>
               <input
@@ -312,12 +312,12 @@ export default function ResearchArchive({
                   setFormData((prev) => ({ ...prev, title: e.target.value }))
                 }
                 placeholder="예: AI 시대 교사의 피드백 역량 연구"
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 저자 / 소속
               </label>
               <input
@@ -327,12 +327,12 @@ export default function ResearchArchive({
                   setFormData((prev) => ({ ...prev, authors: e.target.value }))
                 }
                 placeholder="예: 강현주 (2025)"
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 게재 학술지 / 출처
               </label>
               <input
@@ -342,12 +342,12 @@ export default function ResearchArchive({
                   setFormData((prev) => ({ ...prev, venue: e.target.value }))
                 }
                 placeholder="예: 교육공학연구"
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 자료 유형
               </label>
               <select
@@ -355,7 +355,7 @@ export default function ResearchArchive({
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, type: e.target.value }))
                 }
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               >
                 {RESOURCE_TYPES.map((type) => (
                   <option key={type} value={type}>
@@ -366,7 +366,7 @@ export default function ResearchArchive({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 발행 연도
               </label>
               <input
@@ -376,12 +376,12 @@ export default function ResearchArchive({
                   setFormData((prev) => ({ ...prev, year: e.target.value }))
                 }
                 placeholder="2025"
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 핵심 요약 *
               </label>
               <textarea
@@ -392,12 +392,12 @@ export default function ResearchArchive({
                   setFormData((prev) => ({ ...prev, summary: e.target.value }))
                 }
                 placeholder="연구 목적, 대상, 핵심 시사점을 2~3문장으로 적어주세요."
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 태그 (쉼표로 구분)
               </label>
               <input
@@ -407,12 +407,12 @@ export default function ResearchArchive({
                   setFormData((prev) => ({ ...prev, tagsText: e.target.value }))
                 }
                 placeholder="예: AI 교육, 수업 설계, 질적연구"
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#0F2A4A] mb-1">
                 외부 자료 링크 (Google Drive, KCI, PDF URL 등)
               </label>
               <input
@@ -425,12 +425,12 @@ export default function ResearchArchive({
                   }))
                 }
                 placeholder="https://drive.google.com/..."
-                className="w-full rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-[#1E3A5F] focus:outline-none"
+                className="w-full rounded-xl border border-sky-200 px-3.5 py-2 text-sm focus:border-[#0F2A4A] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-stone-100">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-sky-100">
             <div className="flex flex-wrap items-center gap-5 text-sm text-slate-700">
               <label className="inline-flex items-center gap-2 cursor-pointer">
                 <input
@@ -442,7 +442,7 @@ export default function ResearchArchive({
                       published: e.target.checked,
                     }))
                   }
-                  className="rounded border-stone-300 text-[#1E3A5F]"
+                  className="rounded border-sky-300 text-[#0F2A4A]"
                 />
                 방문자 화면에 공개하기
               </label>
@@ -456,7 +456,7 @@ export default function ResearchArchive({
                       featured: e.target.checked,
                     }))
                   }
-                  className="rounded border-stone-300 text-[#1E3A5F]"
+                  className="rounded border-sky-300 text-[#0F2A4A]"
                 />
                 대표 연구로 표시
               </label>
@@ -466,14 +466,14 @@ export default function ResearchArchive({
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="px-4 py-2 rounded-xl border border-stone-200 text-sm font-medium text-slate-600 hover:bg-stone-50 cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-sky-200 text-sm font-medium text-slate-600 hover:bg-sky-50 cursor-pointer"
               >
                 취소
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-[#1E3A5F] text-sm font-semibold text-white hover:bg-[#162d4a] cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-[#0F2A4A] text-sm font-semibold text-white hover:bg-[#163A66] cursor-pointer disabled:opacity-50"
               >
                 {submitting
                   ? '저장 중...'
@@ -488,7 +488,7 @@ export default function ResearchArchive({
 
       <div className="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
         <span>
-          총 <strong className="text-slate-800">{filteredItems.length}</strong>건의
+          총 <strong className="text-[#0F2A4A]">{filteredItems.length}</strong>건의
           연구 자료가 표시되고 있습니다.
         </span>
         {(selectedTag !== '전체' || selectedType !== '전체' || searchQuery) && (
@@ -499,7 +499,7 @@ export default function ResearchArchive({
               setSelectedType('전체')
               setSearchQuery('')
             }}
-            className="text-[#1E3A5F] font-medium hover:underline cursor-pointer"
+            className="text-[#0F2A4A] font-medium hover:underline cursor-pointer"
           >
             필터 초기화
           </button>
@@ -507,16 +507,16 @@ export default function ResearchArchive({
       </div>
 
       {loading ? (
-        <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center space-y-2">
-          <Loader2 className="h-8 w-8 text-[#1E3A5F] animate-spin mx-auto" />
+        <div className="bg-white rounded-2xl border border-sky-100 p-12 text-center space-y-2">
+          <Loader2 className="h-8 w-8 text-[#0F2A4A] animate-spin mx-auto" />
           <p className="text-sm text-slate-500">
             Firestore에서 연구 자료를 불러오는 중입니다...
           </p>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center space-y-2">
-          <FileText className="h-9 w-9 text-slate-300 mx-auto" />
-          <p className="text-base font-semibold text-slate-700">
+        <div className="bg-white rounded-2xl border border-sky-100 p-12 text-center space-y-2">
+          <FileText className="h-9 w-9 text-sky-300 mx-auto" />
+          <p className="text-base font-semibold text-[#0F2A4A]">
             {items.length === 0
               ? '아직 공개된 연구 자료가 없습니다.'
               : '조건에 맞는 연구 자료가 없습니다.'}
@@ -532,29 +532,29 @@ export default function ResearchArchive({
           {filteredItems.map((item) => (
             <article
               key={item.id}
-              className={`bg-white rounded-2xl border p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4 transition-shadow hover:shadow-md ${
+              className={`bg-white rounded-2xl border p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4 transition-all hover:shadow-md ${
                 item.published
-                  ? 'border-stone-200'
-                  : 'border-dashed border-amber-300 bg-amber-50/30'
+                  ? 'border-sky-100 hover:border-sky-200'
+                  : 'border-dashed border-sky-300 bg-sky-50/40'
               }`}
             >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                    <span className="inline-flex items-center rounded-md bg-[#0F2A4A] px-2 py-0.5 text-xs font-semibold text-white">
                       {item.year}
                     </span>
-                    <span className="inline-flex items-center rounded-md bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800 border border-sky-100">
+                    <span className="inline-flex items-center rounded-md bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800 border border-sky-200">
                       {item.type}
                     </span>
                     {item.featured && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 border border-amber-200">
-                        <Sparkles className="h-3 w-3" />
+                      <span className="inline-flex items-center gap-1 rounded-md bg-sky-100 px-2 py-0.5 text-xs font-semibold text-[#0F2A4A] border border-sky-300">
+                        <Sparkles className="h-3 w-3 text-sky-700" />
                         대표 연구
                       </span>
                     )}
                     {!item.published && (
-                      <span className="inline-flex items-center rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">
+                      <span className="inline-flex items-center rounded-md bg-[#0F2A4A]/10 px-2 py-0.5 text-xs font-semibold text-[#0F2A4A]">
                         비공개 (관리자만 보임)
                       </span>
                     )}
@@ -565,7 +565,7 @@ export default function ResearchArchive({
                       <button
                         type="button"
                         onClick={() => openEditForm(item)}
-                        className="p-1.5 rounded-lg text-slate-500 hover:bg-stone-100 hover:text-slate-800 cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-500 hover:bg-sky-50 hover:text-[#0F2A4A] cursor-pointer"
                         title="자료 수정"
                       >
                         <Pencil className="h-4 w-4" />
@@ -605,10 +605,10 @@ export default function ResearchArchive({
                 </div>
 
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F2A4A] leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-sky-700 mt-1">
                     {item.authors} · {item.venue}
                   </p>
                 </div>
@@ -618,14 +618,14 @@ export default function ResearchArchive({
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-3 border-t border-sky-100/80 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1.5">
                   {(item.tags || []).map((tag) => (
                     <button
                       key={tag}
                       type="button"
                       onClick={() => setSelectedTag(tag)}
-                      className="px-2.5 py-0.5 rounded-full bg-stone-100 text-xs text-slate-600 hover:bg-stone-200 transition-colors cursor-pointer"
+                      className="px-2.5 py-0.5 rounded-full bg-sky-50 text-xs text-sky-800 hover:bg-sky-100 border border-sky-200/70 transition-colors cursor-pointer"
                     >
                       #{tag}
                     </button>
@@ -636,7 +636,7 @@ export default function ResearchArchive({
                   href={item.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-stone-100 hover:bg-[#1E3A5F] hover:text-white text-slate-800 px-3 py-1.5 text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-50 border border-sky-200 hover:bg-[#0F2A4A] hover:border-[#0F2A4A] hover:text-white text-[#0F2A4A] px-3 py-1.5 text-xs font-semibold transition-colors"
                 >
                   <span>외부 논문/자료 열람</span>
                   <span className="opacity-65 font-normal hidden sm:inline">
