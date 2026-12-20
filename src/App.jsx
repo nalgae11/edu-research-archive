@@ -309,7 +309,7 @@ export default function App() {
     : researchItems.filter((item) => item.published).length
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B1F3A] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-slate-900">
       <Header
         user={user}
         isAuthorizedAdmin={isAuthorizedAdmin}
@@ -382,8 +382,8 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-white/10 bg-[#0A1A31] py-4 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <footer className="border-t border-slate-200 bg-white py-4 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
           <p>
             Kang's Research Lab · Firebase Auth & Firestore(Spark 무료 요금제) · Gemini AI 초고 생성
           </p>

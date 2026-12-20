@@ -31,19 +31,19 @@ export default function Header({
   const isEffectiveAdmin = isAuthorizedAdmin && !previewVisitorMode
 
   return (
-    <header className="border-b border-white/10 bg-[#0A1A31]/95 backdrop-blur sticky top-0 z-20 shadow-[0_1px_12px_rgba(15,42,74,0.04)]">
+    <header className="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-20 shadow-[0_1px_12px_rgba(15,42,74,0.04)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-white shadow-sm">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F2A4A] to-[#24518A] text-white shadow-sm">
                 <BookOpen className="h-5 w-5" />
               </span>
               <div>
-                <h1 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                <h1 className="text-lg sm:text-xl font-bold text-[#0B1A2E] tracking-tight">
                   Kang&apos;s Research Lab
                 </h1>
-                <p className="text-xs sm:text-sm text-sky-300">
+                <p className="text-xs sm:text-sm text-[#1E3A5F]">
                   Hyounju Kang · Firebase 실시간 연구 아카이브
                 </p>
               </div>
@@ -53,7 +53,7 @@ export default function Header({
           <div className="flex flex-wrap items-center gap-2">
             {isAuthorizedAdmin && (
               <div
-                className="inline-flex rounded-xl bg-white/5 p-1 border border-white/15"
+                className="inline-flex rounded-xl bg-slate-50 p-1 border border-slate-300"
                 role="group"
                 aria-label="보기 모드 전환"
               >
@@ -62,11 +62,11 @@ export default function Header({
                   onClick={() => onTogglePreviewVisitorMode(true)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                     previewVisitorMode
-                      ? 'bg-[#12294A] text-white shadow-sm'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-white text-[#0B1A2E] shadow-sm'
+                      : 'text-slate-700 hover:text-[#0B1A2E]'
                   }`}
                 >
-                  <Eye className="h-4 w-4 text-sky-300" />
+                  <Eye className="h-4 w-4 text-[#1E3A5F]" />
                   방문자 미리보기
                 </button>
                 <button
@@ -74,8 +74,8 @@ export default function Header({
                   onClick={() => onTogglePreviewVisitorMode(false)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                     !previewVisitorMode
-                      ? 'bg-sky-600 text-white shadow-sm'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-[#0F2A4A] text-white shadow-sm'
+                      : 'text-slate-700 hover:text-[#0B1A2E]'
                   }`}
                 >
                   <ShieldCheck className="h-4 w-4" />
@@ -88,7 +88,7 @@ export default function Header({
               <button
                 type="button"
                 onClick={onOpenGeminiSettings}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#12294A] px-3 py-1.5 text-xs sm:text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-[#0B1A2E] hover:bg-slate-100 transition-colors cursor-pointer"
                 title={hasGeminiKey ? 'Gemini API 키 저장됨' : 'Gemini API 키 미저장'}
               >
                 <KeyRound className="h-4 w-4" />
@@ -104,14 +104,14 @@ export default function Header({
 
             {user ? (
               <div className="flex items-center gap-2">
-                <span className="hidden md:inline-block text-xs font-medium text-white bg-white/5 border border-white/15 px-2.5 py-1.5 rounded-lg">
+                <span className="hidden md:inline-block text-xs font-medium text-[#0B1A2E] bg-slate-50 border border-slate-300 px-2.5 py-1.5 rounded-lg">
                   {user.email}
                 </span>
                 <button
                   type="button"
                   onClick={onLogout}
                   disabled={authLoading}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#12294A] px-3 py-1.5 text-xs sm:text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-[#0B1A2E] hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <LogOut className="h-4 w-4" />
                   로그아웃
@@ -122,7 +122,7 @@ export default function Header({
                 type="button"
                 onClick={onLogin}
                 disabled={authLoading}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-sky-500 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F2A4A] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#1B3B66] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
               >
                 <LogIn className="h-4 w-4" />
                 {authLoading ? '로그인 중...' : 'Google로 관리자 로그인'}
@@ -132,8 +132,8 @@ export default function Header({
         </div>
 
         {authError && (
-          <div className="mb-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex items-start gap-2 border bg-rose-500/10 border-rose-400/30 text-rose-100">
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-300" />
+          <div className="mb-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex items-start gap-2 border bg-rose-50 border-rose-300 text-rose-900">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-700" />
             <span>{authError}</span>
           </div>
         )}
@@ -141,20 +141,20 @@ export default function Header({
         <div
           className={`mb-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border ${
             isEffectiveAdmin
-              ? 'bg-white/5 border-sky-400/30 text-white'
+              ? 'bg-slate-50 border-[#0F2A4A]/25 text-[#0B1A2E]'
               : user && !isAuthorizedAdmin
-              ? 'bg-rose-500/10 border-rose-400/30 text-rose-100'
-              : 'bg-white/5 border-white/15 text-sky-100'
+              ? 'bg-rose-50 border-rose-300 text-rose-900'
+              : 'bg-slate-50 border-slate-300 text-[#0F2A4A]'
           }`}
         >
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                 isEffectiveAdmin
-                  ? 'bg-sky-600 text-white'
+                  ? 'bg-[#0F2A4A] text-white'
                   : user && !isAuthorizedAdmin
-                  ? 'bg-rose-400/25 text-rose-50'
-                  : 'bg-sky-400/20 text-sky-50'
+                  ? 'bg-rose-100 text-rose-950'
+                  : 'bg-[#0F2A4A]/10 text-[#0F2A4A]'
               }`}
             >
               {isEffectiveAdmin
@@ -183,13 +183,13 @@ export default function Header({
             onClick={() => onTabChange('archive')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'archive'
-                ? 'border-sky-400 text-white'
-                : 'border-transparent text-slate-400 hover:text-white'
+                ? 'border-[#0F2A4A] text-[#0B1A2E]'
+                : 'border-transparent text-slate-600 hover:text-[#0B1A2E]'
             }`}
           >
             <BookOpen className="h-4 w-4" />
             연구 자료 목록
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-white">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-[#0B1A2E]">
               {researchCount}
             </span>
           </button>
@@ -199,13 +199,13 @@ export default function Header({
             onClick={() => onTabChange('board')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'board'
-                ? 'border-sky-400 text-white'
-                : 'border-transparent text-slate-400 hover:text-white'
+                ? 'border-[#0F2A4A] text-[#0B1A2E]'
+                : 'border-transparent text-slate-600 hover:text-[#0B1A2E]'
             }`}
           >
             <Megaphone className="h-4 w-4" />
             게시판
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-white">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-[#0B1A2E]">
               {postCount}
             </span>
           </button>
@@ -215,19 +215,19 @@ export default function Header({
             onClick={() => onTabChange('drafts')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'drafts'
-                ? 'border-sky-400 text-white'
-                : 'border-transparent text-slate-400 hover:text-white'
+                ? 'border-[#0F2A4A] text-[#0B1A2E]'
+                : 'border-transparent text-slate-600 hover:text-[#0B1A2E]'
             }`}
           >
             <PenSquare className="h-4 w-4" />
             콘텐츠 초고 · 아이디어
             {isAuthorizedAdmin && (
-              <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-white">
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-[#0B1A2E]">
                 {draftCount}
               </span>
             )}
             {!isEffectiveAdmin && (
-              <span className="text-[11px] px-1.5 py-0.5 rounded bg-white/5 text-sky-300 font-normal border border-white/15">
+              <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-50 text-[#1E3A5F] font-normal border border-slate-300">
                 관리자 전용
               </span>
             )}
